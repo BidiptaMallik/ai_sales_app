@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sales AI: Retail Sales Forecasting
 
 A retail analytics project that forecasts store sales on Databricks and presents the results in a web dashboard.
@@ -45,3 +46,6 @@ A retail analytics project that forecasts store sales on Databricks and presents
 ## License
 
 MIT License. See [LICENSE](LICENSE).
+=======
+# ai_sales_app
+>>>>>>> 3ae04be990389b8942b4ba0a0a6050ef232905e6
