@@ -79,16 +79,16 @@ function SalesBackground() {
       >
         <defs>
           <linearGradient id="bgWaveEmerald" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#10b981" stopOpacity="0" />
-            <stop offset="40%" stopColor="#10b981" stopOpacity="0.32" />
-            <stop offset="80%" stopColor="#34d399" stopOpacity="0.54" />
-            <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--sales-emerald)" stopOpacity="0" />
+            <stop offset="40%" stopColor="var(--sales-emerald)" stopOpacity="0.32" />
+            <stop offset="80%" stopColor="var(--sales-teal)" stopOpacity="0.54" />
+            <stop offset="100%" stopColor="var(--sales-emerald)" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="bgWaveGold" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#f59e0b" stopOpacity="0" />
-            <stop offset="35%" stopColor="#14b8a6" stopOpacity="0.3" />
-            <stop offset="75%" stopColor="#fbbf24" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--sales-gold)" stopOpacity="0" />
+            <stop offset="35%" stopColor="var(--sales-teal)" stopOpacity="0.3" />
+            <stop offset="75%" stopColor="var(--sales-gold)" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="var(--sales-gold)" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="bgBarFill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="var(--sales-emerald)" stopOpacity="0.26" />

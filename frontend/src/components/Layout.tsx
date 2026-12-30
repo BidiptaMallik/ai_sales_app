@@ -1,6 +1,7 @@
 import { useRef, type PointerEvent } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import SalesBackground from './SalesBackground'
+import ThemeBulbPull from './ThemeBulbPull'
 
 function navLinkClass({ isActive }: { isActive: boolean }) {
   return isActive ? 'nav-link nav-link--active' : 'nav-link'
@@ -32,6 +33,7 @@ function Layout() {
             Analytics Chat
           </NavLink>
         </div>
+        <ThemeBulbPull />
       </nav>
       <Outlet />
     </div>

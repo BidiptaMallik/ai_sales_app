@@ -34,8 +34,8 @@
   inset: 0;
   background: radial-gradient(
     680px circle at var(--mouse-x) var(--mouse-y),
-    rgba(16, 185, 129, 0.14),
-    rgba(245, 158, 11, 0.07) 42%,
+    var(--spotlight-1),
+    var(--spotlight-2) 42%,
     transparent 74%
   );
   transition: background 0.15s ease-out;
@@ -47,6 +47,7 @@
   filter: blur(88px);
   opacity: 0.45;
   will-change: transform;
+  transition: background 0.6s ease;
 }
 
 .sales-orb--emerald {
@@ -56,7 +57,7 @@
   max-height: 700px;
   top: -14%;
   right: -8%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.42) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
   animation: orb-drift-1 20s ease-in-out infinite alternate;
 }
 
@@ -67,7 +68,7 @@
   max-height: 620px;
   top: 24%;
   left: -12%;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.34) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
   animation: orb-drift-2 25s ease-in-out infinite alternate;
 }
 
@@ -78,7 +79,7 @@
   max-height: 540px;
   bottom: -14%;
   right: 20%;
-  background: radial-gradient(circle, rgba(245, 158, 11, 0.28) 0%, transparent 70%);
+  background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
   animation: orb-drift-3 27s ease-in-out infinite alternate;
 }
 
@@ -393,6 +394,194 @@
 .nav-link:hover::after,
 .nav-link--active::after {
   transform: scaleX(1);
+}
+
+/* ==========================================================================
+   Hanging Rope & Glowing Bulb Theme Switcher
+   ========================================================================== */
+
+.bulb-hanger {
+  position: absolute;
+  top: 100%;
+  right: clamp(16px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.bulb-mount {
+  width: 18px;
+  height: 6px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, var(--border), var(--text));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.bulb-pull-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 10px 8px;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transform-origin: top center;
+  animation: bulb-sway 4.5s ease-in-out infinite;
+  position: relative;
+
+  &:focus-visible {
+    outline: 2px solid var(--bulb-color);
+    outline-offset: 4px;
+    border-radius: 10px;
+  }
+}
+
+.bulb-hanger--dragging .bulb-pull-btn {
+  cursor: grabbing;
+  animation: none;
+}
+
+@keyframes bulb-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+.bulb-rope {
+  width: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #b48a5a,
+    #b48a5a 3px,
+    #8c6239 3px,
+    #8c6239 6px
+  );
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: height 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bulb-hanger--dragging .bulb-rope {
+  transition: none;
+}
+
+.bulb-socket {
+  width: 12px;
+  height: 7px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #475569, #94a3b8, #475569);
+  border: 1px solid rgba(15, 23, 42, 0.35);
+}
+
+.bulb-glass {
+  width: 28px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 10px var(--bulb-color)) drop-shadow(0 0 22px var(--bulb-color));
+  transition:
+    filter 0.35s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bulb-pull-btn:hover .bulb-glass {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 14px var(--bulb-color)) drop-shadow(0 0 28px var(--bulb-color));
+}
+
+.bulb-pull-btn--flash .bulb-glass {
+  animation: bulb-flash 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes bulb-flash {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px var(--bulb-color));
+  }
+  40% {
+    transform: scale(1.28);
+    filter: drop-shadow(0 0 28px var(--bulb-color)) drop-shadow(0 0 44px var(--bulb-color));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 12px var(--bulb-color));
+  }
+}
+
+.bulb-svg {
+  width: 26px;
+  height: 30px;
+  overflow: visible;
+}
+
+.bulb-envelope {
+  fill: color-mix(in srgb, var(--bulb-color) 42%, rgba(255, 255, 255, 0.85));
+  stroke: var(--bulb-color);
+  stroke-width: 1.6;
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+.bulb-filament {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.bulb-tassel-cord {
+  width: 2px;
+  height: 10px;
+  background: #9c7448;
+}
+
+.bulb-tassel-bead {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fde68a, var(--bulb-color));
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.bulb-theme-tag {
+  position: absolute;
+  top: calc(100% - 2px);
+  right: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-h);
+  background: var(--glass-bg);
+  border: 1px solid var(--accent-border);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.bulb-pull-btn:hover .bulb-theme-tag,
+.bulb-pull-btn:focus-visible .bulb-theme-tag,
+.bulb-pull-btn--flash .bulb-theme-tag,
+.bulb-hanger--dragging .bulb-theme-tag {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .nav-link--active {
@@ -1626,6 +1815,8 @@
   .sales-bg-particle,
   .brand-pulse,
   .brand-mark,
+  .bulb-pull-btn,
+  .bulb-pull-btn--flash .bulb-glass,
   .live-pill-dot,
   .dashboard-header,
   .dashboard-header::after,
