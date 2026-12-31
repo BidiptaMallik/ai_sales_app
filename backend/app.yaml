@@ -14,3 +14,5 @@ env:
     valueFrom: token
   - name: GROQ_API_KEY
     valueFrom: groq
+  - name: ALLOWED_ORIGINS
+    value: https://sales-ai-frontend-7474655874185927.aws.databricksapps.com
