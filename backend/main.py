@@ -7,7 +7,7 @@ from typing import List, Optional, Union
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-
+from fastapi.responses import RedirectResponse
 from src.data import analytics, databricks_jobs
 from src.data.databricks_jobs import DatabricksJobsConfigError
 from src.data.db import (
@@ -58,6 +58,10 @@ app = FastAPI(
     description="Serves retail sales forecast data from the Databricks gold layer (sales_ai.gold.forecast_results).",
     version="0.1.0",
 )
+
+@app.get("/", include_in_schema=False)
+async def root():
+    return RedirectResponse(url="/docs")
 
 # Allows the separately-deployed frontend (Vite dev server locally, or a
 # different origin/domain in production) to call this API from the browser.
