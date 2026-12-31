@@ -1,7 +1,16 @@
-command:
-  - uvicorn
-  - main:app
-  - --host
-  - 0.0.0.0
-  - --port
-  - "8000"
+command: ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+env:
+  - name: DATABRICKS_SERVER_HOSTNAME
+    value: dbc-921e5e95-a561.cloud.databricks.com
+  - name: DATABRICKS_HTTP_PATH
+    value: /sql/1.0/warehouses/55c9793d63159e27
+  - name: DATABRICKS_JOB_ID
+    value: "409949027550837"
+  - name: DATABRICKS_VOLUME_INCOMING_PATH
+    value: /Volumes/sales_ai/bronze/raw_files/incoming
+  - name: GROQ_MODEL
+    value: openai/gpt-oss-120b
+  - name: DATABRICKS_TOKEN
+    valueFrom: token
+  - name: GROQ_API_KEY
+    valueFrom: groq
