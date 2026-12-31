@@ -54,8 +54,7 @@ def get_client() -> WorkspaceClient:
         if missing:
             raise DatabricksJobsConfigError(f"Missing Databricks environment variable(s): {', '.join(missing)}")
 
-        _client = WorkspaceClient(host=DATABRICKS_HOST, token=DATABRICKS_TOKEN)
-
+        _client = WorkspaceClient(host=DATABRICKS_HOST, token=DATABRICKS_TOKEN, auth_type="pat")
     return _client
 
 
